@@ -30,7 +30,7 @@ import { Switch } from '../../components/ui/switch'
 import { Color, FileButton, Options, Slider } from '../../components/Controls'
 import { SubMark, XMark } from '../../designs/Marks'
 import { backgrounds } from '../../designs/backgrounds'
-import { faithful } from '../../designs/NoteCard'
+import { faithful, logoColors, selectedLogo } from '../../designs/NoteCard'
 import { download } from '../export/download'
 
 const panels = [
@@ -163,6 +163,35 @@ function Design({ guided = false }: { guided?: boolean }) {
         ) : (
           <p className="hint">Recreación editable de Substack.</p>
         ))}
+      <Group title="Color del logo de Substack">
+        <Options
+          active={faithful(toScene(p)) ? 'original' : selectedLogo(s)}
+          items={
+            [
+              [
+                'black',
+                <>
+                  <Circle fill={logoColors.black} color="#888" />
+                  Logo negro
+                </>,
+              ],
+              [
+                'orange',
+                <>
+                  <Circle fill={logoColors.orange} color={logoColors.orange} />
+                  Naranja (original)
+                </>,
+              ],
+            ] as const
+          }
+          choose={(logoColor) => {
+            if (logoColor !== 'original') set({ logoColor, faithful: false })
+          }}
+        />
+        {faithful(toScene(p)) && (
+          <p className="hint">Al elegir un color se activa el diseño editable.</p>
+        )}
+      </Group>
       {!faithful(toScene(p)) && <Themes />}
       {!guided && (
         <>

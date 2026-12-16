@@ -55,6 +55,8 @@ Los datos de cada versión se guardan por separado. Para trasladar un diseño, u
 
 ## Herramientas
 
+En **Diseño → Color del logo de Substack**, elige **Logo negro** o **Naranja (original)**. La elección se conserva al alternar entre Twitter/X y Substack y se incluye en la descarga. Si usas una captura original, elegir un color activa la tarjeta editable.
+
 - **20 fondos** y controles de degradado, color HEX, transparencia, ruido, desenfoque y sombra.
 - **Siete formatos** con altura automática, 1:1, 16:9, 4:5, 9:16, 2:1 y tamaño personalizado.
 - **PNG, JPG y WebP** con resolución de 1x a 4x. PNG y WebP admiten transparencia. El zoom del lienzo no cambia la resolución.

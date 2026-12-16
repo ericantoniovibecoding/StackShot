@@ -65,6 +65,11 @@
   align-self: flex-start;
   margin-top: 5px;
 }
+.card-symbol[data-logo='black'] svg {
+  paint-order: stroke fill;
+  stroke: #ffffffa6;
+  stroke-width: 1.4px;
+}
 .message {
   margin-top: 27px;
   white-space: pre-wrap;
@@ -134,9 +139,6 @@
 .sub-card .portrait {
   width: 64px;
   height: 64px;
-}
-.sub-card .card-symbol {
-  color: #ff6719;
 }
 .sub-card .text-meta {
   font-size: 18px;

@@ -63,6 +63,7 @@ export const labels = {
 }
 export const styleSchema = z.object({
   mode: z.enum(['x', 'substack']),
+  logoColor: z.enum(['black', 'orange']).optional(),
   faithful: z.boolean(),
   theme: z.enum(['light', 'dark', 'black']),
   background: z.enum(['preset', 'solid', 'linear', 'radial', 'multi', 'image', 'clear']),
@@ -111,6 +112,7 @@ export const styleSchema = z.object({
 export type Style = z.infer<typeof styleSchema>
 export const defaults: Style = {
   mode: 'x',
+  logoColor: undefined,
   theme: 'light',
   faithful: true,
   background: 'preset',

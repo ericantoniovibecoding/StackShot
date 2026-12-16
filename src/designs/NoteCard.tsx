@@ -1,5 +1,5 @@
 import { Bookmark, Heart, MessageCircle, Repeat2, Upload } from 'lucide-react'
-import type { Scene } from '../../shared/model'
+import type { Scene, Style } from '../../shared/model'
 import { SubMark } from './Marks'
 
 const urlPattern = /https?:\/\/[^\s<>]+/g
@@ -21,6 +21,11 @@ function Body({ text, showLinks }: { text: string; showLinks: boolean }) {
   )
 }
 
+export const logoColors = { black: '#000000', orange: '#ff6719' } as const
+export function selectedLogo(style: Style) {
+  return style.logoColor ?? (style.mode === 'substack' ? 'orange' : 'black')
+}
+
 export function faithful({ note, style, edited }: Scene) {
   return !!note.originalImage && style.mode === 'substack' && style.faithful && !edited
 }
@@ -29,6 +34,7 @@ export function NoteCard({ scene }: { scene: Scene }) {
   const v = s.visible,
     sub = s.mode === 'substack'
   const original = faithful(scene)
+  const logo = selectedLogo(s)
   const stamp = n.time ? new Date(n.time) : null
   const date = stamp?.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })
   const time = stamp?.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: false })
@@ -85,7 +91,9 @@ export function NoteCard({ scene }: { scene: Scene }) {
               )}
               {n.origin === 'example' && <div className="muted username">Nota de ejemplo</div>}
             </div>
-            <div className="card-symbol"><SubMark size={32} /></div>
+            <div className="card-symbol" data-logo={logo} style={{ color: logoColors[logo] }}>
+              <SubMark size={32} />
+            </div>
           </div>
           <div style={{ marginLeft: sub && avatar && s.width > 535 ? 82 : 0 }}>
             {n.text && (
