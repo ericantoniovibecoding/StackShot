@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentación de StackShot</title>
+  <link rel="icon" href="./stackshot.svg">
+  <script>
+    try {
+      if (JSON.parse(localStorage.getItem('stackshot.preferences.v1'))?.light === false) {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    } catch {}
+  </script>
+  <style>
+    :root { color-scheme: light; background: #fff; color: #222; --link: #0000aa; }
+    :root[data-theme="dark"] { color-scheme: dark; background: #202020; color: #ededed; --link: #aabfff; }
+    body { font: 14px/1.6 Arial, sans-serif; margin: 0; padding: 32px 20px; }
+    main { max-width: 680px; margin: 0 auto; }
+    h1 { font-size: 24px; }
+    h2 { font-size: 16px; margin-top: 24px; }
+    a { color: var(--link); }
+    a:hover { text-decoration: none; }
+    li + li { margin-top: 6px; }
+    footer { margin-top: 32px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Navegación"><a href="./">← Volver a StackShot</a></nav>
+    <h1>Documentación de StackShot</h1>
+    <p>StackShot convierte una nota pública de Substack o un texto propio en una imagen que puedes compartir.</p>
+    <h2>Tu primera captura</h2>
+    <ol>
+      <li>En Substack, abre la nota y elige <strong>Compartir → Embeber Note</strong>. Copia el código, pégalo en StackShot y pulsa <strong>Continuar</strong>.</li>
+      <li>Elige cómo quieres editar la imagen. Puedes cambiar de modo sin perder los ajustes.</li>
+      <li>Elige un fondo, prueba los diseños Twitter/X y Substack y ajusta el formato. Usa <strong>Automático</strong> si el texto es largo.</li>
+      <li>En <strong>Exportación</strong>, selecciona el tipo de archivo y la resolución. Descarga la imagen o cópiala al portapapeles.</li>
+    </ol>
+    <p>Para crear una imagen desde cero, escribe directamente en el campo inicial. Con <strong>Modo manual</strong> también puedes añadir el autor, fotos y una cita. Pulsa <strong>Aplicar</strong> para pasar al diseño.</p>
+    <h2>¿Qué modo te conviene?</h2>
+    <p><strong>Modo guía.</strong> Si es tu primera vez, avanza por Fondo, Diseño, Formato y Exportación mientras revisas la vista previa. Al descargar puedes volver al menú, crear otra imagen o cerrar el aviso para seguir editando.</p>
+    <p><strong>Modo experto.</strong> Si publicas a menudo o quieres controlar cada detalle, ajusta la tipografía, los márgenes, las sombras y los elementos visibles. Guarda un diseño como plantilla para reutilizarlo.</p>
+    <h2>Diseño y descarga</h2>
+    <ul>
+      <li>En <strong>Diseño → Color del logo de Substack</strong> puedes elegir negro o naranja en las dos tarjetas.</li>
+      <li>Usa PNG para texto nítido, JPG para fotografías o WebP para combinar calidad y tamaño reducido. PNG y WebP admiten fondos transparentes.</li>
+      <li>La resolución va de 1x a 4x. El zoom de la vista previa no cambia el archivo descargado.</li>
+    </ul>
+    <h2>Privacidad y preferencias</h2>
+    <p>La web lee el código sin ejecutar sus scripts ni descargar fotos externas. Si solo tienes el enlace de una nota, completa el contenido a mano. La <a href="https://github.com/ericantoniovibecoding/StackShot/blob/main/USO_LOCAL.md">versión local</a> también puede consultar la nota pública en Substack.</p>
+    <p>El proyecto, las plantillas y el historial se guardan en este navegador. Pulsa <strong>Abrir editor</strong> para retomar tu trabajo. En <strong>Configuración</strong> puedes activar el modo oscuro, exportar los ajustes o borrar los datos locales.</p>
+    <h2>El proyecto</h2>
+    <p>La interfaz usa React, TypeScript y Tailwind CSS. Vite compila la aplicación y GitHub Pages publica la web. La versión local utiliza Node.js, Playwright y Sharp.</p>
+    <footer><a href="./">Volver a StackShot</a> · <a href="https://github.com/ericantoniovibecoding/StackShot">Ver código</a> · <a href="https://github.com/ericantoniovibecoding/StackShot/issues/new">Informar de un error</a></footer>
+  </main>
+</body>
+</html>
