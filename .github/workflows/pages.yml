@@ -31,17 +31,40 @@ jobs:
         with:
           path: dist-web
 
-  deploy:
+  publish:
     needs: build
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
+      actions: read
+      contents: write
       pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
     steps:
-      - name: Desplegar el editor
-        id: publish
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Obtener la rama de publicación
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: gh-pages
+          path: site
+      - name: Recuperar la compilación revisada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name github-pages --dir archive
+          mkdir web
+          tar -xf archive/artifact.tar -C web
+          test -s web/index.html
+          test -d web/assets
+          touch web/.nojekyll
+      - name: Actualizar únicamente la web compilada
+        run: |
+          rsync -a --delete --exclude='.git' web/ site/
+          cd site
+          git add --all
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Publica StackShot desde ${GITHUB_SHA:0:8}"
+            git push origin HEAD:gh-pages
+          fi
+      - name: Solicitar a Pages que publique la rama gh-pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

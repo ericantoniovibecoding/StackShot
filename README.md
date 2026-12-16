@@ -44,3 +44,7 @@ La web se distribuye con GitHub Pages. Los proyectos, el historial y las prefere
 El mismo proyecto React, TypeScript y Vite genera las dos versiones. El destino web se compila con `npm run build:web` en `dist-web/` y funciona bajo `/StackShot/`. Puedes revisarlo con `npm run preview:web` y probarlo con `npm run test:web`.
 
 La [guía local](USO_LOCAL.md) incluye requisitos, instrucciones para Windows, comandos de desarrollo, arquitectura, pruebas y solución de problemas.
+
+## Publicación
+
+[GitHub Actions](https://github.com/ericantoniovibecoding/StackShot/actions/workflows/pages.yml) comprueba los cambios de `main`, genera la web y actualiza la rama `gh-pages`. GitHub Pages sirve la raíz de esa rama. El servidor local, las dependencias de desarrollo y los datos del usuario quedan fuera del sitio público.
