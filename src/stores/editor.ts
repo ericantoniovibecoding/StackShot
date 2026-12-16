@@ -77,7 +77,7 @@ export const useEditor = create<State>((set, get) => ({
   panel: 'Diseño',
   screen: 'home',
   modal: null,
-  light: false,
+  light: true,
   quick: false,
   record: true,
   ready: false,
@@ -131,7 +131,7 @@ export async function initialize() {
     const prefs = JSON.parse(localStorage.getItem(prefKey) || '{}')
     const project = await archive.read()
     patch({
-      light: prefs.light === true,
+      light: prefs.light !== false,
       quick: prefs.quick === true,
       record: prefs.record !== false,
       p: project || get().p,

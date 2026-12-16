@@ -24,8 +24,7 @@
   font-size: 11px;
   letter-spacing: -0.23px;
   font-weight: 480;
-  min-height: 64px;
-  border-radius: 9px;
+  min-height: 58px;
   transition:
     background 0.15s,
     color 0.15s;
@@ -104,13 +103,12 @@
   align-items: stretch;
   gap: 3px;
   padding: 3px;
-  border-radius: 9px;
-  background: var(--input);
-  border: 1px solid var(--line);
+  background: transparent;
+  border: 0;
 }
 .options button,
 .formats button {
-  background: transparent;
+  background: var(--soft);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,9 +116,9 @@
   font-size: 12px;
   min-width: 0;
   flex: 1;
-  color: var(--muted);
-  border: 1px solid transparent;
-  border-radius: 6px;
+  color: var(--text);
+  border: 1px solid;
+  border-color: var(--raised);
   transition: all 0.16s;
   min-height: 31px;
   font-weight: 500;
@@ -138,8 +136,7 @@
 .options button[aria-pressed='true'] {
   color: var(--text);
   background: var(--hover);
-  border-color: var(--border);
-  box-shadow: 0 1px 4px #0001;
+  border-color: var(--inset);
 }
 .options.design-choice {
   padding: 0;
@@ -150,7 +147,6 @@
 .design-choice button {
   font-size: 12.5px;
   gap: 8px;
-  border-radius: 9px;
   height: 47px;
   color: var(--body);
   border: 1px solid var(--border);
@@ -173,7 +169,6 @@
 }
 .swatches button {
   aspect-ratio: 1;
-  border-radius: 8px;
   display: grid;
   place-items: center;
   box-shadow: inset 0 0 0 1px #ffffff18;
@@ -211,7 +206,6 @@
   min-width: 59px;
   text-align: center;
   padding: 3px 7px;
-  border-radius: 6px;
   font-variant-numeric: tabular-nums;
   line-height: 16px;
 }
@@ -223,7 +217,6 @@
   width: 100%;
   height: 4px;
   appearance: none;
-  border-radius: 4px;
   cursor: ew-resize;
 }
 .slider input::-webkit-slider-thumb {
@@ -260,7 +253,6 @@ kbd {
   border: 1px solid var(--border);
   background: var(--soft);
   color: var(--body);
-  border-radius: 5px;
 }
 .hint {
   font-size: 12px;
@@ -309,7 +301,6 @@ kbd {
 .color-box input[type='color'] {
   height: 20px;
   width: 20px;
-  border-radius: 5px;
   overflow: hidden;
 }
 .color-box input[type='color']::-webkit-color-swatch-wrapper {
@@ -327,7 +318,6 @@ kbd {
   width: 100%;
   height: 110px;
   object-fit: cover;
-  border-radius: 8px;
 }
 .formats {
   display: grid;
@@ -348,7 +338,6 @@ kbd {
 }
 .formats button i {
   border: 1.5px solid currentColor;
-  border-radius: 3px;
 }
 .formats button small {
   margin-left: auto;
@@ -435,7 +424,6 @@ kbd {
     width: 100%;
     height: min(38dvh, 48%);
     border: 1px solid var(--line);
-    border-radius: 15px 15px 0 0;
     box-shadow: 0 -5px 25px #0002;
   }
   .side-panel.expanded + .workspace .canvas-head {
@@ -473,10 +461,8 @@ kbd {
     aspect-ratio: 1.2;
   }
   .tool {
-    min-width: 49px;
-    font-size: 9.5px;
-  }
-  .tool:last-child {
-    min-width: 62px;
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: clamp(8px, 2.45vw, 10px);
   }
 }

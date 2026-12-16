@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   background: #05060999;
-  backdrop-filter: blur(4px);
+
   z-index: 20;
 }
 .modal {
@@ -15,11 +15,10 @@
   max-height: min(92dvh, 920px);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 17px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 30px 90px #0004;
+  box-shadow: 3px 3px 0 #0003;
   font-size: 13px;
   animation: open 0.15s ease-out;
 }
@@ -110,7 +109,6 @@ textarea {
   background: var(--input);
   border: 1px solid var(--border);
   color: var(--text);
-  border-radius: 8px;
   font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
@@ -143,7 +141,6 @@ select {
 .file-grid img {
   width: 75px;
   height: 62px;
-  border-radius: 7px;
   object-fit: cover;
 }
 .file-grid .btn {
@@ -157,7 +154,6 @@ select {
 }
 .import-warning {
   background: var(--tint);
-  border-radius: 8px;
   padding: 12px;
   color: var(--orange);
 }
@@ -178,7 +174,6 @@ select {
 .restore {
   display: flex;
   align-items: center;
-  border-radius: 8px;
   min-width: 0;
 }
 .library-item {
@@ -209,7 +204,6 @@ select {
   color: var(--muted);
 }
 .thumb-preview {
-  border-radius: 6px;
   width: 74px;
   height: 50px;
   display: grid;
@@ -217,7 +211,6 @@ select {
   border: 1px solid var(--line);
 }
 .thumb-preview i {
-  border-radius: 4px;
   width: 49px;
   height: 30px;
   display: grid;
@@ -230,12 +223,10 @@ select {
   left: 50%;
   translate: -50% 0;
   bottom: max(86px, 9dvh);
-  background: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: 0 8px 32px #0004;
+  background: var(--notice);
   font-size: 13px;
   padding: 10px 14px;
-  border-radius: 12px;
   display: flex;
   align-items: center;
   gap: 10px;

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowRight, Clipboard, Link2, LoaderCircle, PenLine, Sparkles, X } from 'lucide-react'
+import { Clipboard, Link2, LoaderCircle, PenLine, Sparkles, X } from 'lucide-react'
 import { Button, IconButton } from '../../components/ui/button'
 import { addHistory, get, patch, report, useEditor } from '../../stores/editor'
 import { post } from '../../lib/utils'
@@ -14,7 +14,7 @@ interface ImportProps {
 }
 export function ImportBar({ manual, start, resume }: ImportProps) {
   const [input, update] = useState(() => (start ? '' : get().p.note.url || ''))
-  const { busy, notify, change } = useEditor()
+  const { busy, notify, change, light, open } = useEditor()
   async function paste() {
     try {
       update(await navigator.clipboard.readText())
@@ -67,34 +67,56 @@ export function ImportBar({ manual, start, resume }: ImportProps) {
     return (
       <main className="welcome">
         <form className="intro" onSubmit={submit}>
-          <h1>Convierte tu post en una imagen</h1>
-          <p>Escribe tu texto o pega el enlace o el código de inserción de una nota de Substack.</p>
+          <h1 className="brand">
+            <img src={import.meta.env.BASE_URL + 'stackshot.svg'} alt="" width={24} />
+            StackShot
+          </h1>
+          <p>Convierte tu post en una imagen</p>
           <div className="composer">
             <textarea
               id="note-url"
               aria-label="Contenido del post"
               value={input}
-              placeholder="Escribe o pega aquí tu post…"
+              placeholder="Escribe un post o pega un enlace o código de inserción de Substack…"
               maxLength={150000}
               onChange={(e) => update(e.target.value)}
             />
             <div className="compose-actions">
-              <Button onClick={paste}>
-                <Clipboard size={16} /> Pegar
-              </Button>
-              <Button type="submit" variant="default" disabled={!input.trim() || !!busy}>
-                Continuar <ArrowRight size={16} />
+              <Button onClick={paste}>Pegar</Button>
+              <Button type="submit" disabled={!input.trim() || !!busy}>
+                Continuar
               </Button>
             </div>
           </div>
-          <div className="alternatives">
-            <Button onClick={() => manual()}>
-              <PenLine size={15} />
-              Modo manual
-            </Button>
+          <nav className="links" aria-label="Acciones">
+            <Button onClick={() => manual()}>Modo manual</Button>
             <Button onClick={resume}>Abrir editor</Button>
-          </div>
+            <Button onClick={() => open('settings')}>Configuración</Button>
+            <Button onClick={() => patch({ light: !light })}>
+              {light ? 'Modo oscuro' : 'Modo claro'}
+            </Button>
+          </nav>
+          <p className="privacy">Tus diseños se guardan en este navegador.</p>
         </form>
+        <footer className="welcome-footer">
+          <p>StackShot · Editor de capturas</p>
+          <div className="links">
+            <a
+              href="https://github.com/ericantoniovibecoding/StackShot#readme"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Documentación
+            </a>
+            <a
+              href="https://github.com/ericantoniovibecoding/StackShot/issues/new"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Informar de un error
+            </a>
+          </div>
+        </footer>
       </main>
     )
   return (

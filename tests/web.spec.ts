@@ -145,3 +145,18 @@ test('el color del logo se conserva entre diseños, modos y sesiones', async ({ 
   await click(page, 'Abrir editor')
   await expect(logo).toHaveCSS('fill', 'rgb(255, 103, 25)')
 })
+
+test('el inicio clásico cabe en móvil y conserva el tema elegido', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await expect(page.getByRole('link', { name: 'Documentación' })).toBeVisible()
+  await click(page, 'Modo oscuro')
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await page.getByLabel('Contenido del post').fill('Prueba')
+  await click(page, 'Continuar')
+  await expect(page.getByRole('button', { name: 'Modo guía' })).toBeInViewport()
+  expect(await page.locator('.welcome').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  )
+})
