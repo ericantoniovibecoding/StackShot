@@ -619,27 +619,61 @@ svg {
   margin-bottom: 8px;
 }
 .composer {
-  display: flex;
   margin: 18px auto;
-  align-items: stretch;
 }
 .composer textarea {
-  flex: 1;
-  min-height: 78px;
-  padding: 8px;
-  border-right: 0;
+  display: block;
+  min-height: 96px;
+  padding: 10px 12px;
+  resize: none;
+  border: 1px solid light-dark(#8592a1, #787878);
+  border-radius: 3px;
+  box-shadow: inset 1px 2px 4px #0002;
+}
+.composer textarea:focus {
+  border-color: light-dark(#2465ad, #8cbcff);
+  outline: 2px solid light-dark(#c2ddff, #354f72);
+  outline-offset: 0;
 }
 .compose-actions {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 13px;
 }
 .compose-actions .btn {
-  height: auto;
-  padding: 4px 14px;
+  --top: light-dark(#fff, #555);
+  --bottom: light-dark(#dcdcdc, #323232);
+  min-width: 101px;
+  height: 33px;
+  padding: 0 15px;
+  border: 1px solid light-dark(#787878, #888);
+  border-radius: 3px;
+  background: linear-gradient(var(--top), var(--bottom));
+  box-shadow: inset 0 1px #fff5, 0 1px 1px #0002;
+}
+.compose-actions .btn[type='submit']:enabled {
+  --top: #408be1;
+  --bottom: #1454aa;
+  color: white;
+  border-color: light-dark(#12478e, #8cbcff);
+  text-shadow: 0 1px #123b77;
+}
+.compose-actions .btn:not(:disabled):hover {
+  background: linear-gradient(var(--top), var(--bottom));
+  box-shadow: inset 0 0 0 1px light-dark(#92bff4, #a4caff), 0 1px 2px #0002;
+}
+.compose-actions .btn:not(:disabled):active {
+  background: linear-gradient(var(--bottom), var(--top));
+  box-shadow: inset 1px 2px 3px #0004;
+  transform: translateY(1px);
 }
 .compose-actions .btn:disabled {
   opacity: 1;
   color: var(--muted);
+  background: var(--soft);
+  border-color: var(--line);
+  box-shadow: none;
 }
 .links {
   display: flex;
@@ -742,7 +776,8 @@ textarea {
     min-height: 125px;
   }
   .compose-actions .btn {
-    padding-inline: 8px;
+    height: 40px;
+    padding-inline: 12px;
   }
   .intro .links {
     column-gap: 14px;

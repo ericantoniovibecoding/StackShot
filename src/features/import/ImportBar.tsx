@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Clipboard, Link2, LoaderCircle, PenLine, Sparkles, X } from 'lucide-react'
+import { ArrowRight, Clipboard, Link2, LoaderCircle, PenLine, Sparkles, X } from 'lucide-react'
 import { Button, IconButton } from '../../components/ui/button'
 import { addHistory, get, patch, report, useEditor } from '../../stores/editor'
 import { post } from '../../lib/utils'
@@ -82,9 +82,13 @@ export function ImportBar({ manual, start, resume }: ImportProps) {
               onChange={(e) => update(e.target.value)}
             />
             <div className="compose-actions">
-              <Button onClick={paste}>Pegar</Button>
+              <Button onClick={paste}>
+                <Clipboard size={15} aria-hidden="true" />
+                Pegar
+              </Button>
               <Button type="submit" disabled={!input.trim() || !!busy}>
                 Continuar
+                <ArrowRight size={16} aria-hidden="true" />
               </Button>
             </div>
           </div>
