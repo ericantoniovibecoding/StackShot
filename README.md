@@ -35,6 +35,8 @@ Para importar una nota de Substack, ve a **Compartir → Embed note** y pega el 
 | 🧭 **Guía** | Si es tu primera captura o quieres publicar rápido. | Elige un fondo, prueba el estilo de la tarjeta, ajusta las proporciones y descarga. Puedes volver atrás y ver cada cambio en el lienzo. |
 | 🎛️ **Experto** | Si creas publicaciones con frecuencia o necesitas mantener un estilo propio. | Accede al editor completo con tipografía, márgenes, sombras, degradados, elementos visibles, historial y plantillas. |
 
+Al descargar en **Modo guía**, elige **Volver al menú** o **Crear otra imagen**. Ambas opciones llevan al inicio. La segunda coloca el cursor en el campo vacío para escribir el siguiente post. Cierra la ventana si quieres seguir editando.
+
 **Modo manual** sirve para introducir el contenido. Después puedes diseñarlo en cualquiera de los dos modos. Para retomar tu último proyecto o probar el ejemplo, pulsa **Abrir editor** en el inicio. Pulsa el logotipo de StackShot para volver al inicio.
 
 ## Elegir versión

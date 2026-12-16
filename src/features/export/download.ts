@@ -67,9 +67,10 @@ export async function download(copy = false) {
       const file = await createFile()
       const stamp = new Date().toISOString().slice(0, 19).replaceAll(':', '-')
       saveFile(file, `StackShot-${stamp}.${format === 'jpeg' ? 'jpg' : format}`)
-      notify('Imagen descargada.')
+      if (get().screen !== 'guide') notify('Imagen descargada.')
     }
     await addHistory(p)
+    if (!copy && get().screen === 'guide') patch({ modal: 'downloaded' })
   } catch (err) {
     if (err instanceof DOMException && err.name === 'NotAllowedError')
       notify('Permite el acceso al portapapeles o descarga la imagen.')

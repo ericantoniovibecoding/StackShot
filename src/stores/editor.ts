@@ -4,7 +4,9 @@ import { archive } from '../lib/archive'
 
 export type Panel =
   'Diseño' | 'Fondo' | 'Tarjeta' | 'Tipografía' | 'Elementos' | 'Formato' | 'Exportación'
-export type Modal = 'manual' | 'settings' | 'captures' | 'templates' | 'save' | 'erase' | 'keys' | null
+export type Screen = 'home' | 'choose' | 'guide' | 'expert'
+export type Modal =
+  'downloaded' | 'manual' | 'settings' | 'captures' | 'templates' | 'save' | 'erase' | 'keys' | null
 
 // A local, editable composition. It carries no social handle or engagement figures.
 function sampleAvatar() {
@@ -48,6 +50,7 @@ interface State {
   past: Project[]
   future: Project[]
   panel: Panel
+  screen: Screen
   modal: Modal
   light: boolean
   quick: boolean
@@ -72,6 +75,7 @@ export const useEditor = create<State>((set, get) => ({
   past: [],
   future: [],
   panel: 'Diseño',
+  screen: 'home',
   modal: null,
   light: false,
   quick: false,

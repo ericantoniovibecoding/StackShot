@@ -14,7 +14,8 @@ import {
   X,
 } from 'lucide-react'
 import type { Note } from '../shared/model'
-import { patch, useEditor } from './stores/editor'
+import { Dialog } from './components/ui/dialog'
+import { patch, useEditor, type Screen } from './stores/editor'
 import { Button, IconButton } from './components/ui/button'
 import { Workspace } from './features/editor/Workspace'
 import { Guide, type Step, selectPanel, Sidebar } from './features/editor/Sidebar'
@@ -25,12 +26,17 @@ import { Erase, Keys, Preferences, Save } from './features/templates/Preferences
 import { download } from './features/export/download'
 
 export function App() {
-  const { light, modal, busy, toast, ready, open } = useEditor()
-  const [screen, show] = useState<'home' | 'choose' | 'guide' | 'expert'>('home')
+  const { light, modal, busy, toast, ready, open, screen } = useEditor()
+  function show(screen: Screen) {
+    patch({ screen, drawer: false, modal: null })
+  }
+  function newImage() {
+    show('home')
+    requestAnimationFrame(() => document.getElementById('note-url')?.focus())
+  }
   const [step, go] = useState<Step>('Fondo')
   const editing = screen === 'expert' || screen === 'guide'
   function choose() {
-    patch({ drawer: false })
     go('Fondo')
     show('choose')
   }
@@ -59,14 +65,7 @@ export function App() {
         onDrop={(e) => e.preventDefault()}
       >
         <header className="header">
-          <button
-            className="brand"
-            title="Volver al inicio"
-            onClick={() => {
-              patch({ drawer: false })
-              show('home')
-            }}
-          >
+          <button className="brand" title="Volver al inicio" onClick={() => show('home')}>
             <img src={import.meta.env.BASE_URL + 'stackshot.svg'} alt="" width={32} />
             StackShot
           </button>
@@ -76,10 +75,7 @@ export function App() {
                 className="mode-toggle"
                 variant="outline"
                 size="sm"
-                onClick={() => {
-                  patch({ drawer: false })
-                  show(screen === 'guide' ? 'expert' : 'guide')
-                }}
+                onClick={() => show(screen === 'guide' ? 'expert' : 'guide')}
               >
                 {screen === 'guide' ? 'Modo experto' : 'Modo guía'}
               </Button>
@@ -175,6 +171,19 @@ export function App() {
           </div>
         )}
       </div>
+      {modal === 'downloaded' && (
+        <Dialog title="¿Qué quieres hacer?" onClose={() => open(null)}>
+          <div className="dialog-scroll flex flex-col gap-3">
+            <p>La descarga de tu imagen ha comenzado.</p>
+            <Button variant="default" onClick={newImage}>
+              Crear otra imagen
+            </Button>
+            <Button variant="outline" onClick={() => show('home')}>
+              Volver al menú
+            </Button>
+          </div>
+        </Dialog>
+      )}
       {modal === 'manual' && (
         <Manual fresh={fresh} seed={seed} onApply={screen === 'home' ? choose : undefined} />
       )}
