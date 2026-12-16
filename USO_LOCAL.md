@@ -33,12 +33,12 @@ Abre [el editor local](http://127.0.0.1:4317). Para reproducir las dependencias 
 
 ## Crear una captura
 
-1. **Importa la nota.** Pega un enlace como `https://substack.com/@usuario/note/c-123456789` en la barra superior y pulsa **Generar captura**. Los parámetros de seguimiento de los enlaces móviles se eliminan. La composición inicial es un ejemplo local que puedes sustituir.
+1. **Añade el post.** Escribe el texto o pega un enlace como `https://substack.com/@usuario/note/c-123456789` en la pantalla de inicio y pulsa **Continuar**. Elige **Modo guía** si prefieres avanzar paso a paso o **Modo experto** si quieres todos los controles. Para retomar el último proyecto, pulsa **Abrir editor**.
 2. **Revisa el contenido.** Si faltan datos, abre **Editar contenido** o **Revisar contenido**. También puedes usar **Modo manual** para empezar de cero. Arrastra imágenes dentro del formulario para añadir adjuntos. Las imágenes soltadas sobre el lienzo cambian el fondo.
 3. **Elige el diseño.** Alterna entre Twitter/X y Substack sin volver a importar. Si se obtuvo una captura de la inserción original, puedes conservarla o desactivar **Captura original** para modificar su interior. Cuando solo hay datos estructurados, Substack usa una recreación identificada en el panel.
-4. **Personaliza la imagen.** Los paneles permiten cambiar fondo, color HEX, degradado, ruido, desenfoque, márgenes, sombra, escala, fuente y elementos visibles. Para colocar la tarjeta en un lateral selecciona una proporción fija.
+4. **Personaliza la imagen.** En el modo experto, los paneles permiten cambiar fondo, color HEX, degradado, ruido, desenfoque, márgenes, sombra, escala, fuente y elementos visibles. Para colocar la tarjeta en un lateral selecciona una proporción fija.
 5. **Ajusta el formato.** En Automático, la imagen crece con el contenido. Para un formato fijo, StackShot conserva las dimensiones y reduce la tarjeta si es necesario. El zoom del editor no cambia los píxeles de salida.
-6. **Guarda el resultado.** En Exportación, selecciona tipo y resolución. Pulsa **Descargar** o **Copiar imagen**. El portapapeles recibe un PNG y puede requerir permiso del navegador.
+6. **Guarda el resultado.** En Exportación, selecciona tipo y resolución. Pulsa **Descargar imagen** o **Copiar imagen**. El portapapeles recibe un PNG y puede requerir permiso del navegador.
 
 ### Importación y fidelidad
 

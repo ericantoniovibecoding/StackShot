@@ -19,16 +19,19 @@ test.beforeEach(async ({ page, baseURL }) => {
     }
   })
   await page.goto('./')
-  await expect(page.locator('#shot')).toBeVisible()
+  await expect(page.getByLabel('Contenido del post')).toBeVisible()
   await expect(page.locator('.brand img')).toHaveAttribute('src', '/StackShot/stackshot.svg')
 })
 test.afterEach(async ({ page }) => expect(problems.get(page)).toEqual([]))
 const click = (p: Page, name: string) => p.getByRole('button', { name, exact: true }).click()
-test('inserción de Substack sin ejecutar scripts ni descargar recursos remotos', async ({ page }) => {
+test('inserción de Substack sin ejecutar scripts ni descargar recursos remotos', async ({
+  page,
+}) => {
   const html =
     '<div class="substack-post-embed"><p lang="es">Texto de prueba en español.</p><p> - Adriana</p><a data-comment-link href="https://substack.com/@autora/note/c-234?utm_source=app">Leer</a><script src="https://example.org/script.js"></script><script>window.injected=true</script></div>'
   await page.locator('#note-url').fill(html)
-  await click(page, 'Generar captura')
+  await click(page, 'Continuar')
+  await click(page, 'Modo experto')
   await expect(page.locator('.message')).toHaveText('Texto de prueba en español.')
   await expect(page.locator('.author-line strong')).toHaveText('Adriana')
   await expect(page.locator('#note-url')).toHaveValue('https://substack.com/@autora/note/c-234')
@@ -36,21 +39,24 @@ test('inserción de Substack sin ejecutar scripts ni descargar recursos remotos'
   await click(page, 'Substack')
   await page.waitForTimeout(500)
   await page.reload()
+  await click(page, 'Abrir editor')
   await expect(page.locator('.sub-card .message')).toHaveText('Texto de prueba en español.')
 })
 test('un enlace rellena usuario y origen y deja completar la nota en móvil', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.locator('#note-url').fill('https://substack.com/@autora/note/c-234?utm_source=app')
-  await click(page, 'Generar captura')
+  await click(page, 'Continuar')
   await expect(page.getByLabel('Nombre de usuario')).toHaveValue('autora')
   await expect(page.getByLabel('Enlace original')).toHaveValue(
     'https://substack.com/@autora/note/c-234',
   )
   await page.getByLabel('Texto de la nota').fill('Música y café')
   await click(page, 'Aplicar')
+  await click(page, 'Modo experto')
   await expect(page.locator('.message')).toHaveText('Música y café')
 })
 test('el editor web descarga los tres formatos sin depender del servidor', async ({ page }) => {
+  await click(page, 'Abrir editor')
   await click(page, 'Exportación')
   await expect(page.getByRole('switch', { name: 'Exportación rápida' })).toHaveCount(0)
   await click(page, '1x')
@@ -63,4 +69,37 @@ test('el editor web descarga los tres formatos sin depender del servidor', async
     expect(meta.width).toBe(1080)
     expect((await image.stats()).channels[0].stdev).toBeGreaterThan(20)
   }
+})
+
+test('la guía conserva el contenido y el diseño al cambiar de modo en móvil', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByLabel('Contenido del post').fill('Mi primera nota')
+  await click(page, 'Continuar')
+  await click(page, 'Modo guía')
+  await expect(page.locator('.message')).toHaveText('Mi primera nota')
+  await click(page, 'Menta')
+  await click(page, 'Siguiente')
+  await click(page, 'Substack')
+  await click(page, 'Siguiente')
+  await click(page, 'Atrás')
+  await click(page, 'Atrás')
+  await expect(page.getByRole('button', { name: 'Menta' })).toHaveAttribute('aria-pressed', 'true')
+  await click(page, 'Modo experto')
+  await expect(page.locator('.sub-card .message')).toHaveText('Mi primera nota')
+  await click(page, 'Modo guía')
+  for (let i = 0; i < 3; i++) await click(page, 'Siguiente')
+  await click(page, '1x')
+  const [file] = await Promise.all([page.waitForEvent('download'), click(page, 'Descargar')])
+  expect((await sharp(await file.path()).metadata()).format).toBe('png')
+})
+
+test('el modo manual también permite elegir la guía', async ({ page }) => {
+  await click(page, 'Modo manual')
+  await page.getByLabel('Texto de la nota').fill('Post manual')
+  await click(page, 'Aplicar')
+  await click(page, 'Modo guía')
+  await expect(page.locator('.message')).toHaveText('Post manual')
+  await click(page, 'Atrás')
+  await click(page, 'Modo experto')
+  await expect(page.locator('.message')).toHaveText('Post manual')
 })

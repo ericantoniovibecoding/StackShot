@@ -44,7 +44,15 @@ const panels = [
 ] as const
 const set = get().style
 export const selectPanel = (panel: Panel) => patch({ panel, drawer: true })
-function Group({ title, children, more }: { title?: string; children: ReactNode; more?: ReactNode }) {
+function Group({
+  title,
+  children,
+  more,
+}: {
+  title?: string
+  children: ReactNode
+  more?: ReactNode
+}) {
   return (
     <section className="control-group">
       {title && (
@@ -113,7 +121,7 @@ function Themes() {
     </Group>
   )
 }
-function Design() {
+function Design({ guided = false }: { guided?: boolean }) {
   const { p } = useEditor()
   const s = p.style
   return (
@@ -156,21 +164,25 @@ function Design() {
           <p className="hint">Recreación editable de Substack.</p>
         ))}
       {!faithful(toScene(p)) && <Themes />}
-      <Group
-        title="Fondo"
-        more={
-          <button className="text-action" onClick={() => selectPanel('Fondo')}>
-            Ver todos <ChevronRight size={14} />
-          </button>
-        }
-      >
-        <Swatches />
-      </Group>
-      <Group title="Ajustes rápidos">
-        <Slider label="Margen exterior" field="margin" min={0} max={360} />
-        <Slider label="Redondeo" field="radius" min={0} max={90} />
-        <Slider label="Sombra" field="shadow" min={0} max={100} unit="%" />
-      </Group>
+      {!guided && (
+        <>
+          <Group
+            title="Fondo"
+            more={
+              <button className="text-action" onClick={() => selectPanel('Fondo')}>
+                Ver todos <ChevronRight size={14} />
+              </button>
+            }
+          >
+            <Swatches />
+          </Group>
+          <Group title="Ajustes rápidos">
+            <Slider label="Margen exterior" field="margin" min={0} max={360} />
+            <Slider label="Redondeo" field="radius" min={0} max={90} />
+            <Slider label="Sombra" field="shadow" min={0} max={100} unit="%" />
+          </Group>
+        </>
+      )}
     </>
   )
 }
@@ -406,8 +418,8 @@ function Format() {
         </div>
       )}
       <p className="hint">
-        En automático la altura sigue al contenido. En un formato fijo, la tarjeta se reduce para caber
-        completa.
+        En automático la altura sigue al contenido. En un formato fijo, la tarjeta se reduce para
+        caber completa.
       </p>
     </Group>
   )
@@ -432,7 +444,9 @@ export function ExportControls() {
           }
           choose={(format) => set({ format })}
         />
-        {s.format !== 'png' && <Slider field="quality" label="Calidad" min={10} max={100} unit="%" />}
+        {s.format !== 'png' && (
+          <Slider field="quality" label="Calidad" min={10} max={100} unit="%" />
+        )}
         {s.format === 'jpeg' && s.background === 'clear' && (
           <p className="hint">JPG se exportará sobre blanco.</p>
         )}
@@ -451,7 +465,11 @@ export function ExportControls() {
           choose={(resolution) => set({ resolution })}
         />
         {!webOnly && (
-          <Switch label="Exportación rápida" checked={quick} onChange={(quick) => patch({ quick })} />
+          <Switch
+            label="Exportación rápida"
+            checked={quick}
+            onChange={(quick) => patch({ quick })}
+          />
         )}
         <p className="hint">
           {webOnly
@@ -486,7 +504,8 @@ const sections = {
 export function Sidebar() {
   const { p, panel, drawer, open, notify } = useEditor()
   const Component = sections[panel]
-  const needsEditing = faithful(toScene(p)) && ['Tarjeta', 'Tipografía', 'Elementos'].includes(panel)
+  const needsEditing =
+    faithful(toScene(p)) && ['Tarjeta', 'Tipografía', 'Elementos'].includes(panel)
   return (
     <>
       <nav className="rail" aria-label="Herramientas">
@@ -552,5 +571,56 @@ export function Sidebar() {
         </button>
       </aside>
     </>
+  )
+}
+
+export const steps = ['Fondo', 'Diseño', 'Formato', 'Exportación'] as const
+export type Step = (typeof steps)[number]
+
+export function Guide({
+  step,
+  go,
+  back,
+}: {
+  step: Step
+  go: (step: Step) => void
+  back: () => void
+}) {
+  const index = steps.indexOf(step)
+  const next = steps[index + 1]
+  return (
+    <aside className="guide" aria-label="Modo guía">
+      <div className="guide-nav">
+        <Button size="sm" onClick={() => (index ? go(steps[index - 1]) : back())}>
+          Atrás
+        </Button>
+        <strong aria-live="polite">
+          {index + 1} de {steps.length} · {step}
+        </strong>
+        {next ? (
+          <Button size="sm" variant="default" onClick={() => go(next)}>
+            Siguiente
+          </Button>
+        ) : (
+          <Button size="sm" variant="default" onClick={() => download()}>
+            Descargar
+          </Button>
+        )}
+      </div>
+      <div className="side-content" key={step}>
+        {step === 'Fondo' && (
+          <Group title="Elige un fondo">
+            <Swatches all />
+            <FileButton
+              label="Subir imagen"
+              onSelect={([photo]) => set({ background: 'image', photo })}
+            />
+          </Group>
+        )}
+        {step === 'Diseño' && <Design guided />}
+        {step === 'Formato' && <Format />}
+        {step === 'Exportación' && <ExportControls />}
+      </div>
+    </aside>
   )
 }
