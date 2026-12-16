@@ -1,6 +1,6 @@
 import { Bookmark, Heart, MessageCircle, Repeat2, Upload } from 'lucide-react'
 import type { Scene } from '../../shared/model'
-import { SubMark, XMark } from './Marks'
+import { SubMark } from './Marks'
 
 const urlPattern = /https?:\/\/[^\s<>]+/g
 function Body({ text, showLinks }: { text: string; showLinks: boolean }) {
@@ -85,7 +85,7 @@ export function NoteCard({ scene }: { scene: Scene }) {
               )}
               {n.origin === 'example' && <div className="muted username">Nota de ejemplo</div>}
             </div>
-            <div className="card-symbol">{sub ? <SubMark size={32} /> : <XMark size={33} />}</div>
+            <div className="card-symbol"><SubMark size={32} /></div>
           </div>
           <div style={{ marginLeft: sub && avatar && s.width > 535 ? 82 : 0 }}>
             {n.text && (
