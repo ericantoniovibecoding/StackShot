@@ -140,7 +140,6 @@ export function NoteCard({ scene }: { scene: Scene }) {
               {!sub && metadata && <span className="muted">·</span>}
               <span className="attribution">
                 <SubMark size={19} />
-                Substack
               </span>
               {edited && <span className="edited">Versión editada</span>}
             </div>
