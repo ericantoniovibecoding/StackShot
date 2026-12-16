@@ -26,7 +26,7 @@ export function ImportBar({ manual }: { manual: (note?: Note) => void }) {
       if (value.length > 150000) throw new Error('El código es demasiado largo. Usa el modo manual.')
       if (!value.startsWith('<')) {
         if (webOnly && !value)
-          throw new Error('Pega el código de inserción de Substack o usa el modo manual.')
+          throw new Error('Pega el código de Embeber Note de Substack o usa el modo manual.')
         const { url, handle } = noteURL(value)
         if (webOnly) {
           manual({ ...blankNote, url, handle })
@@ -55,14 +55,14 @@ export function ImportBar({ manual }: { manual: (note?: Note) => void }) {
         <input
           autoComplete="off"
           spellCheck={false}
-          aria-label="Enlace o código de inserción"
-          title="Pega el enlace o el código de inserción de una nota pública"
+          aria-label="Enlace o código de Embeber Note"
+          title="Pega el enlace o el código de Embeber Note de una nota pública"
           id="note-url"
           value={input}
           onChange={(e) => update(e.target.value)}
           placeholder={
             webOnly
-              ? 'Pega el código de inserción'
+              ? 'Pega el código de Embeber Note'
               : 'Pega el enlace de una nota de Substack…'
           }
           maxLength={150000}
