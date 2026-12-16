@@ -62,7 +62,7 @@ export function ImportBar({ manual }: { manual: (note?: Note) => void }) {
           onChange={(e) => update(e.target.value)}
           placeholder={
             webOnly
-              ? 'Pega el código de inserción de Substack o el enlace de la nota…'
+              ? 'Pega el código de inserción'
               : 'Pega el enlace de una nota de Substack…'
           }
           maxLength={150000}
