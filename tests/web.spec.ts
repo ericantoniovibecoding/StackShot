@@ -171,3 +171,15 @@ test('el inicio clásico cabe en móvil y conserva el tema elegido', async ({ pa
     true,
   )
 })
+
+test('la documentación se abre dentro de StackShot y permite volver al inicio', async ({ page }) => {
+  await click(page, 'Configuración')
+  await page.getByRole('switch', { name: 'Modo oscuro' }).click()
+  await page.keyboard.press('Escape')
+  await page.getByRole('link', { name: 'Documentación' }).click()
+  await expect(page).toHaveURL(/\/StackShot\/documentacion\.html$/)
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Documentación de StackShot')
+  await page.getByRole('navigation').getByRole('link').click()
+  await expect(page.getByLabel('Contenido del post')).toBeVisible()
+})

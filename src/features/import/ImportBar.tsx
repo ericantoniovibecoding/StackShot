@@ -102,13 +102,7 @@ export function ImportBar({ manual, start, resume }: ImportProps) {
         <footer className="welcome-footer">
           <p>StackShot · Editor de capturas</p>
           <div className="links">
-            <a
-              href="https://github.com/ericantoniovibecoding/StackShot#readme"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Documentación
-            </a>
+            <a href="./documentacion.html">Documentación</a>
             <a
               href="https://github.com/ericantoniovibecoding/StackShot/issues/new"
               target="_blank"
