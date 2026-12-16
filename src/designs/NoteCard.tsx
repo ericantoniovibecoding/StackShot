@@ -135,14 +135,12 @@ export function NoteCard({ scene }: { scene: Scene }) {
                 {v.links && n.quote.url && <div className="extra-link">{n.quote.url}</div>}
               </section>
             )}
-            <div className="card-meta">
-              {!sub && metadata && <span className="muted">{metadata}</span>}
-              {!sub && metadata && <span className="muted">·</span>}
-              <span className="attribution">
-                <SubMark size={19} />
-              </span>
-              {edited && <span className="edited">Versión editada</span>}
-            </div>
+            {((!sub && metadata) || edited) && (
+              <div className="card-meta">
+                {!sub && metadata && <span className="muted">{metadata}</span>}
+                {edited && <span className="edited">Versión editada</span>}
+              </div>
+            )}
             {icons && (
               <div className="interactions">
                 {interactions.map(
