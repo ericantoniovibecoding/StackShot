@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import {
+  Compass,
+  SlidersHorizontal,
   ChevronDown,
   Download,
   History,
@@ -15,7 +17,7 @@ import type { Note } from '../shared/model'
 import { patch, useEditor } from './stores/editor'
 import { Button, IconButton } from './components/ui/button'
 import { Workspace } from './features/editor/Workspace'
-import { selectPanel, Sidebar } from './features/editor/Sidebar'
+import { Guide, type Step, selectPanel, Sidebar } from './features/editor/Sidebar'
 import { ImportBar } from './features/import/ImportBar'
 import { Manual } from './features/import/Manual'
 import { Collection } from './features/history/Collection'
@@ -24,6 +26,14 @@ import { download } from './features/export/download'
 
 export function App() {
   const { light, modal, busy, toast, ready, open } = useEditor()
+  const [screen, show] = useState<'home' | 'choose' | 'guide' | 'expert'>('home')
+  const [step, go] = useState<Step>('Fondo')
+  const editing = screen === 'expert' || screen === 'guide'
+  function choose() {
+    patch({ drawer: false })
+    go('Fondo')
+    show('choose')
+  }
   const [fresh, setFresh] = useState(false)
   const [seed, setSeed] = useState<Note>()
   useEffect(() => {
@@ -49,20 +59,48 @@ export function App() {
         onDrop={(e) => e.preventDefault()}
       >
         <header className="header">
-          <div className="brand">
+          <button
+            className="brand"
+            title="Volver al inicio"
+            onClick={() => {
+              patch({ drawer: false })
+              show('home')
+            }}
+          >
             <img src={import.meta.env.BASE_URL + 'stackshot.svg'} alt="" width={32} />
             StackShot
-          </div>
+          </button>
           <div className="header-actions">
-            <Button className="header-link" title="Historial" onClick={() => open('captures')}>
-              <History size={17} />
-              <span>Historial</span>
-            </Button>
-            <Button className="header-link" title="Plantillas" onClick={() => open('templates')}>
-              <LayoutTemplate size={17} />
-              <span>Plantillas</span>
-            </Button>
-            <i className="divider" />
+            {editing && (
+              <Button
+                className="mode-toggle"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  patch({ drawer: false })
+                  show(screen === 'guide' ? 'expert' : 'guide')
+                }}
+              >
+                {screen === 'guide' ? 'Modo experto' : 'Modo guía'}
+              </Button>
+            )}
+            {screen === 'expert' && (
+              <>
+                <Button className="header-link" title="Historial" onClick={() => open('captures')}>
+                  <History size={17} />
+                  <span>Historial</span>
+                </Button>
+                <Button
+                  className="header-link"
+                  title="Plantillas"
+                  onClick={() => open('templates')}
+                >
+                  <LayoutTemplate size={17} />
+                  <span>Plantillas</span>
+                </Button>
+                <i className="divider" />
+              </>
+            )}
             <IconButton title="Configuración" onClick={() => open('settings')}>
               <Settings2 size={18} />
             </IconButton>
@@ -72,29 +110,74 @@ export function App() {
             >
               {light ? <Moon size={18} /> : <Sun size={18} />}
             </IconButton>
-            <div className="download-group">
-              <Button variant="default" onClick={() => download()} title="Descargar">
-                <Download size={17} />
-                <span>Descargar</span>
-              </Button>
-              <Button
-                variant="default"
-                title="Opciones de descarga"
-                aria-label="Opciones de descarga"
-                onClick={() => selectPanel('Exportación')}
-              >
-                <ChevronDown size={15} />
-              </Button>
-            </div>
+            {screen === 'expert' && (
+              <div className="download-group">
+                <Button variant="default" onClick={() => download()} title="Descargar">
+                  <Download size={17} />
+                  <span>Descargar</span>
+                </Button>
+                <Button
+                  variant="default"
+                  title="Opciones de descarga"
+                  aria-label="Opciones de descarga"
+                  onClick={() => selectPanel('Exportación')}
+                >
+                  <ChevronDown size={15} />
+                </Button>
+              </div>
+            )}
           </div>
         </header>
-        <ImportBar manual={(note) => manual(true, note)} />
-        <div className="editor-row">
-          <Sidebar />
-          <Workspace edit={() => manual(false)} />
-        </div>
+        {screen === 'home' && (
+          <ImportBar
+            start={choose}
+            resume={() => show('expert')}
+            manual={(note) => manual(true, note)}
+          />
+        )}
+        {screen === 'choose' && (
+          <main className="welcome">
+            <div className="intro">
+              <h1>¿Cómo quieres diseñar tu post?</h1>
+              <p>Puedes cambiar de modo sin perder tus ajustes.</p>
+              <div className="mode-cards">
+                <button aria-label="Modo guía" onClick={() => show('guide')}>
+                  <Compass />
+                  <strong>Modo guía</strong>
+                  <span>
+                    Si es tu primera vez, elige el fondo, el diseño y el formato paso a paso.
+                  </span>
+                </button>
+                <button aria-label="Modo experto" onClick={() => show('expert')}>
+                  <SlidersHorizontal />
+                  <strong>Modo experto</strong>
+                  <span>
+                    Si ya sabes qué quieres ajustar, abre todas las herramientas del editor.
+                  </span>
+                </button>
+              </div>
+              <Button onClick={() => manual(false)}>Editar contenido</Button>
+            </div>
+          </main>
+        )}
+        {screen === 'expert' && <ImportBar manual={(note) => manual(true, note)} />}
+        {editing && (
+          <div className="editor-row">
+            {screen === 'guide' ? <Guide step={step} go={go} back={choose} /> : <Sidebar />}
+            <Workspace
+              edit={() => manual(false)}
+              showPanel={
+                screen === 'guide'
+                  ? (panel) => go(panel === 'Formato' ? 'Formato' : 'Exportación')
+                  : selectPanel
+              }
+            />
+          </div>
+        )}
       </div>
-      {modal === 'manual' && <Manual fresh={fresh} seed={seed} />}
+      {modal === 'manual' && (
+        <Manual fresh={fresh} seed={seed} onApply={screen === 'home' ? choose : undefined} />
+      )}
       {(modal === 'templates' || modal === 'captures') && <Collection kind={modal} />}
       {modal === 'settings' && <Preferences />}
       {modal === 'save' && <Save />}

@@ -19,7 +19,13 @@ import { readPhoto } from '../../lib/utils'
 import { download } from '../export/download'
 import { selectPanel } from './Sidebar'
 
-export function Workspace({ edit }: { edit: () => void }) {
+export function Workspace({
+  edit,
+  showPanel = selectPanel,
+}: {
+  edit: () => void
+  showPanel?: typeof selectPanel
+}) {
   const { p, past, future, undo, redo, open, style } = useEditor()
   const s = p.style
   const area = useRef<HTMLDivElement>(null)
@@ -138,7 +144,7 @@ export function Workspace({ edit }: { edit: () => void }) {
           size="sm"
           title="Formato del lienzo"
           className="dimensions"
-          onClick={() => selectPanel('Formato')}
+          onClick={() => showPanel('Formato')}
         >
           <Scan size={15} />
           {box.w} × {box.h} px
@@ -162,14 +168,14 @@ export function Workspace({ edit }: { edit: () => void }) {
           className="output-hint"
           size="sm"
           title={`Salida de ${box.w * s.resolution} × ${box.h * s.resolution} px`}
-          onClick={() => selectPanel('Exportación')}
+          onClick={() => showPanel('Exportación')}
         >
           {s.format === 'jpeg' ? 'JPG' : s.format === 'webp' ? 'WebP' : 'PNG'} · {s.resolution}x{' '}
           <ChevronDown size={14} />
         </Button>
       </div>
       {box.factor < 0.44 && (
-        <button className="scale-alert" onClick={() => selectPanel('Formato')}>
+        <button className="scale-alert" onClick={() => showPanel('Formato')}>
           La nota se ha reducido. Selecciona Automático para mejorar la lectura.
         </button>
       )}

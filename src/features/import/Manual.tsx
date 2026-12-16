@@ -8,7 +8,15 @@ import { FileButton } from '../../components/Controls'
 import { Button, IconButton } from '../../components/ui/button'
 import { Dialog } from '../../components/ui/dialog'
 
-export function Manual({ fresh, seed }: { fresh: boolean; seed?: Note }) {
+export function Manual({
+  fresh,
+  seed,
+  onApply,
+}: {
+  fresh: boolean
+  seed?: Note
+  onApply?: () => void
+}) {
   const { p, open, change } = useEditor()
   const close = () => open(null)
   const [n, setNote] = useState<Note>(seed ?? (fresh ? blankNote : p.note))
@@ -63,6 +71,7 @@ export function Manual({ fresh, seed }: { fresh: boolean; seed?: Note }) {
       const original = fresh ? note : p.original
       change({ note, original })
       close()
+      onApply?.()
     } catch (err) {
       report(err)
     }
@@ -82,9 +91,9 @@ export function Manual({ fresh, seed }: { fresh: boolean; seed?: Note }) {
         <div className="form-content">
           {seed && (
             <p className="hint">
-              Hemos rellenado los datos del enlace. Pega el texto y añade las imágenes. Para importar el
-              texto automáticamente, copia el código «Embed note» desde Compartir en Substack y pégalo
-              en la barra superior.
+              Hemos rellenado los datos del enlace. Pega el texto y añade las imágenes. Para
+              importar el texto automáticamente, copia el código «Embed note» desde Compartir en
+              Substack y pégalo en la barra superior.
             </p>
           )}
           {n.warnings?.map((w) => (
@@ -93,7 +102,9 @@ export function Manual({ fresh, seed }: { fresh: boolean; seed?: Note }) {
             </p>
           ))}
           {n.origin === 'import' && (
-            <p className="hint">Las modificaciones se marcarán como «Versión editada» en la imagen.</p>
+            <p className="hint">
+              Las modificaciones se marcarán como «Versión editada» en la imagen.
+            </p>
           )}
           <div className="fields">
             <label>
@@ -224,7 +235,9 @@ export function Manual({ fresh, seed }: { fresh: boolean; seed?: Note }) {
                         maxLength={100}
                         value={n.quote.handle}
                         onChange={(e) =>
-                          update({ quote: { ...n.quote!, handle: e.target.value.replace(/^@/, '') } })
+                          update({
+                            quote: { ...n.quote!, handle: e.target.value.replace(/^@/, '') },
+                          })
                         }
                       />
                     </label>
