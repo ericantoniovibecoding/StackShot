@@ -77,7 +77,7 @@ export function ImportBar({ manual, start, resume }: ImportProps) {
               id="note-url"
               aria-label="Contenido del post"
               value={input}
-              placeholder="Escribe un post o pega un enlace o código de inserción de Substack…"
+              placeholder="Pega un enlace o código de inserción de Substack…"
               maxLength={150000}
               onChange={(e) => update(e.target.value)}
             />
