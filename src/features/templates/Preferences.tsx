@@ -86,7 +86,7 @@ export function Preferences() {
   return (
     <Dialog title="Configuración" onClose={close}>
       <div className="dialog-scroll form-content">
-        <Switch label="Interfaz clara" checked={light} onChange={(light) => patch({ light })} />
+        <Switch label="Modo oscuro" checked={!light} onChange={(dark) => patch({ light: !dark })} />
         <Switch
           label="Guardar historial automáticamente"
           checked={record}

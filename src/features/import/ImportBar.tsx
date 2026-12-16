@@ -14,7 +14,7 @@ interface ImportProps {
 }
 export function ImportBar({ manual, start, resume }: ImportProps) {
   const [input, update] = useState(() => (start ? '' : get().p.note.url || ''))
-  const { busy, notify, change, light, open } = useEditor()
+  const { busy, notify, change, open } = useEditor()
   async function paste() {
     try {
       update(await navigator.clipboard.readText())
@@ -92,9 +92,6 @@ export function ImportBar({ manual, start, resume }: ImportProps) {
             <Button onClick={() => manual()}>Modo manual</Button>
             <Button onClick={resume}>Abrir editor</Button>
             <Button onClick={() => open('settings')}>Configuración</Button>
-            <Button onClick={() => patch({ light: !light })}>
-              {light ? 'Modo oscuro' : 'Modo claro'}
-            </Button>
           </nav>
           <p className="privacy">Tus diseños se guardan en este navegador.</p>
         </form>

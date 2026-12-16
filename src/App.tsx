@@ -6,9 +6,7 @@ import {
   History,
   LayoutTemplate,
   LoaderCircle,
-  Moon,
   Settings2,
-  Sun,
   X,
 } from 'lucide-react'
 import type { Note } from '../shared/model'
@@ -102,12 +100,6 @@ export function App() {
               )}
               <IconButton title="Configuración" onClick={() => open('settings')}>
                 <Settings2 size={18} />
-              </IconButton>
-              <IconButton
-                title={light ? 'Modo oscuro' : 'Modo claro'}
-                onClick={() => patch({ light: !light })}
-              >
-                {light ? <Moon size={18} /> : <Sun size={18} />}
               </IconButton>
               {screen === 'expert' && (
                 <div className="download-group">

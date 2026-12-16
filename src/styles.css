@@ -745,13 +745,13 @@ textarea {
     padding-inline: 8px;
   }
   .intro .links {
-    display: grid;
-    grid-template-columns: auto auto;
+    column-gap: 14px;
   }
-  .intro .links > :nth-child(odd)::before {
-    display: none;
+  .intro .links > * + *::before {
+    left: -7px;
   }
   .intro .links .btn {
+    font-size: clamp(11px, 3.4vw, 13px);
     min-height: 36px;
   }
   .mode-choices {
